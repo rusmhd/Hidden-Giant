@@ -106,11 +106,20 @@ nav{position:absolute;top:68px;left:0;right:0;background:#203CB5;flex-direction:
 @media(prefers-reduced-motion:reduce){.js .rv,.js .g.rv{opacity:1;translate:none;clip-path:none}.js .wd>i{transform:none}.steps:before{transform:none}}
 
 .heroBg .hero{grid-template-columns:1fr;padding:64px 24px;align-content:center}.hero h1{margin-right:0;max-width:11em}
-.art{margin:0;justify-self:center;width:100%;max-width:520px;aspect-ratio:784/984;overflow:hidden;box-shadow:14px 14px 0 #FFD34E;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
-.art img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;animation:loom 9s ease-in-out infinite alternate}
-@keyframes rise{from{opacity:0;translate:0 70px}}@keyframes loom{to{transform:scale(1.07)}}
-@media(min-width:861px){.heroBg .hero{grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.hero h1{font-size:clamp(3rem,6vw,6rem)}.art{max-width:min(520px,calc((100svh - 160px)*.8))}}
-@media(prefers-reduced-motion:reduce){.art,.art img{animation:none}}
+footer{padding:40px 0;background:#142266;color:#F7F4EC}footer .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+footer b{font:700 22px 'Space Grotesk',sans-serif}footer p{margin:4px 0 0;font-size:14px}
+footer nav,footer nav.open{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:24px;max-height:none;padding:0;background:none;border:0;overflow:visible}
+footer nav a{color:#F7F4EC;text-decoration:none;font-weight:600;font-size:14px}footer nav a:hover{color:#FFD34E}
+.heroBg{position:relative;isolation:isolate}
+.heroBg:before{content:"";position:absolute;inset:0;z-index:-2;background:url(hero-giant.jpg) right bottom/cover;transform-origin:75% 100%;animation:loom 12s ease-in-out infinite alternate}
+.heroBg:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#203CB5 15%,rgba(32,60,181,.75) 40%,transparent 62%)}
+.heroBg .hero{grid-template-columns:1fr;min-height:clamp(560px,calc(100svh - 72px),860px);padding:56px 24px;align-content:center}
+.hero h1{margin:0;font-size:clamp(3rem,5.6vw,5.8rem);max-width:8.5em}.hero p{max-width:30em}
+@keyframes loom{to{transform:scale(1.04)}}
+@media(max-width:1100px){.heroBg .hero{min-height:0;padding:56px 24px 500px}
+.heroBg:before{background:url(hero-giant.jpg) left calc(50vw - 342px) bottom/auto 460px no-repeat;transform-origin:50% 100%}
+.heroBg:after{background:linear-gradient(#203CB5 calc(100% - 470px),transparent calc(100% - 360px))}}
+@media(prefers-reduced-motion:reduce){.heroBg:before{animation:none}}
 header{border-bottom:4px solid #FFD34E}
 .card:nth-child(1),.card:nth-child(3){border:3px solid #FFD34E}
 #contact{border-top:12px solid #FFD34E}
@@ -118,15 +127,14 @@ header{border-bottom:4px solid #FFD34E}
 #contact input,#contact textarea{border-color:rgba(247,244,236,.55);border-bottom:3px solid #FFD34E}
 footer{border-top:6px solid #FFD34E}
 @media(max-width:860px){nav.open{border-bottom:4px solid #FFD34E}}
-footer{padding:40px 0;background:#142266;color:#F7F4EC}footer .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
-footer b{font:700 22px 'Space Grotesk',sans-serif}footer p{margin:4px 0 0;font-size:14px}
-footer nav,footer nav.open{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:24px;max-height:none;padding:0;background:none;border:0;overflow:visible}
-footer nav a{color:#F7F4EC;text-decoration:none;font-weight:600;font-size:14px}footer nav a:hover{color:#FFD34E}
+@media(min-width:1101px){.heroBg:before{background-size:auto 100%;background-color:#203CB5}.heroBg:after{background:linear-gradient(90deg,#203CB5 26%,rgba(32,60,181,.7) 42%,transparent 60%)}}
+@media(max-width:1100px){.heroBg:before{background-position:left calc(50vw - 621px) bottom;background-size:830px auto}}
+@media(min-width:600px) and (max-width:1100px){.heroBg .hero{padding-bottom:calc(55.6vw + 10px)}.heroBg:before{background-position:center bottom;background-size:100% auto}.heroBg:after{background:linear-gradient(#203CB5 calc(100% - 55.6vw - 20px),transparent calc(100% - 40vw))}}
 </style></head><body>
 <div class="bar"></div><header><div class="w"><a class="logo" href="#top">Hidden Giant</a><button class="menu" aria-expanded="false">Menu</button><nav><a href="#services">Services</a><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a class="btn" href="#contact">Send enquiry</a></nav></div></header>
 <main id="top">
 <div class="heroBg"><div class="w hero"><div><h1>You’re bigger than you look online.</h1><p>You’ve spent years building your business. We make sure customers can see that when they find you online. One team handles your website, product campaigns and advertising.</p><div class="acts"><a class="btn" href="#contact">Let’s talk about your business</a><a class="btn o" href="#work">See our work</a></div></div>
-<figure class="art"><img src="hero-giant.jpg" alt="Painting of a giant shop owner with hands on hips, towering over city buildings"></figure></div></div>
+</div></div>
 <div class="tick"><div aria-hidden="true"><span>Website and online store</span><span>Ads that bring enquiries</span><span>Product photos and films</span><span>Website and online store</span><span>Ads that bring enquiries</span><span>Product photos and films</span><span>Website and online store</span><span>Ads that bring enquiries</span><span>Product photos and films</span><span>Website and online store</span><span>Ads that bring enquiries</span><span>Product photos and films</span></div></div>
 
 <section id="services"><div class="w"><h2>One team for how you’re found, seen and chosen.</h2><p class="lead">You don’t have to manage several different agencies. We build, present and market your products together.</p>
@@ -142,49 +150,4 @@ footer nav a{color:#F7F4EC;text-decoration:none;font-weight:600;font-size:14px}f
 <div class="row"><b>04</b><div><h3>Get remembered</h3></div><div><small>What we do</small>Product films, lifestyle images and reels with one consistent look.</div><div><small>What we report</small>Repeat visitors, returning customers and engagement.</div></div>
 </div></div></section>
 
-<section id="work"><div class="w"><h2>A few images we’ve created.</h2><p class="lead">Swipe through, or tap an image to view it larger.</p><div class="grid"><button class="g" data-i="0" aria-label="View larger: Hands holding a tallow soap bar"><img src="image-1.jpg" alt="Hands holding a tallow soap bar"></button><button class="g" data-i="1" aria-label="View larger: Honey dripping from a spoon into a jar"><img src="image-2.jpg" alt="Honey dripping from a spoon into a jar"></button><button class="g" data-i="2" aria-label="View larger: Honey jar with dripping honey and honeycomb"><img src="image-3.jpg" alt="Honey jar with dripping honey and honeycomb"></button><button class="g" data-i="3" aria-label="View larger: Aperitif bottle and iced drink"><img src="image-4.jpg" alt="Aperitif bottle and iced drink"></button><button class="g" data-i="4" aria-label="View larger: Perfume bottles with daisies on a sky mirror"><img src="image-5.jpg" alt="Perfume bottles with daisies on a sky mirror"></button><button class="g" data-i="5" aria-label="View larger: Perfume bottle on pale stone"><img src="image-6.jpg" alt="Perfume bottle on pale stone"></button></div></div></section>
-
-<section id="process"><div class="w"><h2>How we work.</h2><div class="steps">
-<div class="step"><h3>Find the leaks</h3><p>We review where you’re losing customers online and record your starting numbers.</p></div>
-<div class="step"><h3>Build the base</h3><p>A fast, mobile-ready website or store with tracking and WhatsApp built in.</p></div>
-<div class="step"><h3>Show the products</h3><p>Photography, films and ads, true to your real products.</p></div>
-<div class="step"><h3>Grow and improve</h3><p>We run campaigns, report what happened and move effort to what works.</p></div></div></div></section>
-
-<section id="contact"><div class="w"><h2>Let’s look at where you’re losing customers.</h2><p class="lead">Send us a few details. Your enquiry opens in WhatsApp so you can send it straight to us.</p>
-<form class="form" id="form"><div><label for="biz">Business name</label><input id="biz" required autocomplete="organization"></div><div><label for="loc">Location</label><input id="loc" required autocomplete="address-level2"></div>
-<div class="full"><label for="phone">Phone number</label><input id="phone" type="tel" pattern="[0-9+ ()\-]{7,}" required autocomplete="tel"></div>
-<div class="full"><label for="details">Details</label><textarea id="details" placeholder="What do you sell, and what do you need help with?" required></textarea></div>
-<div class="full"><button class="btn">Send enquiry</button></div></form></div></section></main>
-<footer><div class="w foot"><div><b>Hidden Giant</b><p>Digital growth for product businesses.</p></div>
-<nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="https://wa.me/919656220090" target="_blank" rel="noopener">WhatsApp</a></nav></div></footer>
-<dialog id="lb"><img alt=""></dialog>
-<script>
-const lb=document.getElementById('lb'),li=lb.querySelector('img');
-document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');li.src=i.src;li.alt=i.alt;lb.showModal()});
-lb.onclick=()=>lb.close();
-const v=id=>document.getElementById(id).value.trim();
-document.getElementById('form').onsubmit=e=>{e.preventDefault();
-const t=`Hello Hidden Giant,\n\nI would like to enquire about your services.\n\nBusiness name: ${v('biz')}\nLocation: ${v('loc')}\nPhone number: ${v('phone')}\n\nDetails:\n${v('details')}\n\nLooking forward to hearing from you.\nThank you.`;
-window.open('https://wa.me/919656220090?text='+encodeURIComponent(t),'_blank','noopener')};
-</script><script>
-(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.documentElement.classList.add('js');
-$$('h1,h2').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="wd"><i style="--i:${i}">${w}</i></span>`).join(' ')});
-$$('.lead,.card li,.row,.step,.g,.form>div,.hero p,.acts').forEach(e=>{e.classList.add('rv');e.style.setProperty('--d',([...e.parentNode.children].indexOf(e)%6)*.09+'s')});
-const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
-$$('h1,h2,.rv').forEach(e=>io.observe(e));
-const head=$('header'),nav=$('nav'),m=$('.menu');let last=0;
-m.onclick=()=>m.setAttribute('aria-expanded',nav.classList.toggle('open'));
-nav.onclick=()=>{nav.classList.remove('open');m.setAttribute('aria-expanded',false)};
-function scroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-$('.bar').style.transform=`scaleX(${y/max})`;head.classList.toggle('hide',y>last&&y>200&&!nav.classList.contains('open'));last=y;
-const r=$('.steps').getBoundingClientRect();$('.steps').style.setProperty('--line-p',Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.5))));
-if(!still){}}
-addEventListener('scroll',scroll,{passive:true});scroll();
-const g=$('.grid'),items=$$('.g'),step=()=>items[1].offsetLeft-items[0].offsetLeft;
-const go=d=>{const end=g.scrollLeft>=g.scrollWidth-g.clientWidth-5;g.scrollTo({left:d>0&&end?0:g.scrollLeft+d*step(),behavior:still?'auto':'smooth'})};
-let auto=!still,seen=false,hover=false;
-g.onpointerenter=()=>hover=true;g.onpointerleave=()=>hover=false;g.addEventListener('pointerdown',()=>auto=false);g.addEventListener('focusin',()=>auto=false);
-new IntersectionObserver(a=>seen=a[0].isIntersecting).observe(g);
-setInterval(()=>{if(auto&&seen&&!hover&&!$('#lb').open)go(1)},3200)})();
-</script></body></html>
+<section id="work"><div class="w"><h2>A few images we’ve created.</h2><p class="lead">Swipe through, or tap an image to view it larger.</p><div class="grid"><button class="g" data-i="0" aria-label="View larger: Hands holding a tallow soap bar"><img src="image-1.jpg" alt="Hands holding a tallow soap bar"></button><button class="g" data-i="1" aria-label="View larger: Honey dripping from a spoon into a jar"><img src="image-2.jpg" alt="Honey dripping from a spoon into a jar"></button><button class="g" data-i="2" aria-label="View larger: Honey jar with dripping honey and honeycomb"><img src="image-3.jpg" alt="Honey jar with dripping honey and honeycomb"></button><button class="g" data-i="3" aria-label="View larger: Aperitif bottle and iced drink"><i
