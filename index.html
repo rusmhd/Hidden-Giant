@@ -138,6 +138,13 @@ html,body{height:auto;overflow-y:visible;scroll-behavior:auto;overscroll-behavio
 .card,.card:nth-child(n){position:relative;top:auto}
 .heroBg{overflow:hidden}
 *,*:before,*:after{animation:none!important;transition:none!important}header{position:relative!important}.bar{display:none!important}
+@media(max-width:1100px){.heroBg .hero{min-height:0;align-content:start;padding-bottom:122vw}
+.heroBg:before{background:#203CB5 url(hero-tall.jpg) center bottom/cover no-repeat}}
+.js .fx{opacity:0;translate:0 28px;transition:opacity .7s var(--d),translate .7s var(--d)!important}.js .fx.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.js .fx{opacity:1;translate:none}}
+@media(max-width:1100px){.heroBg .hero{min-height:calc(100svh - 72px);padding-bottom:48px;align-content:start}
+.heroBg:before{background:linear-gradient(rgba(20,34,102,.45),rgba(20,34,102,.45)),#203CB5 url(hero-tall.jpg) center bottom/cover no-repeat}}
+.hero h1,.hero p{text-shadow:0 2px 12px rgba(10,18,70,.85)}
 </style></head><body>
 <div class="bar"></div><header><div class="w"><a class="logo" href="#top">Hidden Giant</a><button class="menu" aria-expanded="false">Menu</button><nav><a href="#services">Services</a><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a class="btn" href="#contact">Send enquiry</a></nav></div></header>
 <main id="top">
@@ -186,4 +193,8 @@ window.open('https://wa.me/919656220090?text='+encodeURIComponent(t),'_blank','n
 (()=>{const m=document.querySelector('.menu'),n=document.querySelector('header nav');
 m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'));
 n.onclick=()=>{n.classList.remove('open');m.setAttribute('aria-expanded',false)}})();
+</script><script>
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');
+const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+document.querySelectorAll('main h1,main h2,h1,h2,.hero p,.acts,.lead,.card h3,.card li,.row,.step').forEach(e=>{e.classList.add('fx');e.style.setProperty('--d',([...e.parentNode.children].indexOf(e)%5)*.08+'s');io.observe(e)})}
 </script></body></html>
